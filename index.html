@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Portfólio profissional de Diego Moreira dos Santos - Especialista em Construção Civil e Eletrotécnica"/>
+  <title>Diego Moreira | Especialista em Construção & Eletrotécnica</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  
+  <style>
+    /* ==================== VARIÁVEIS E RESET ==================== */
+    :root {
+      --bg-primary: #0a0e17;
+      --bg-secondary: #111827;
+      --bg-card: #1a2235;
+      --text-primary: #f0f4ff;
+      --text-secondary: #a0aec0;
+      --accent-cyan: #00f5ff;
+      --accent-purple: #9d50ff;
+      --accent-green: #00ff9d;
+      --glow-cyan: 0 0 10px rgba(0, 245, 255, 0.5), 0 0 25px rgba(0, 245, 255, 0.3);
+      --glow-purple: 0 0 10px rgba(157, 80, 255, 0.5), 0 0 25px rgba(157, 80, 255, 0.3);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --border-radius: 12px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(157, 80, 255, 0.08) 0%, transparent 25%),
+        radial-gradient(circle at 90% 80%, rgba(0, 245, 255, 0.08) 0%, transparent 25%);
+    }
+
+    /* ==================== UTILITÁRIOS ==================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+      border-radius: 2px;
+      box-shadow: var(--glow-cyan);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--glow-purple);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px rgba(157, 80, 255, 0.7), 0 0 40px rgba(0, 245, 255, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-cyan);
+      color: var(--bg-primary);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ==================== PARTICLES BACKGROUND ==================== */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.4;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      animation: float 15s infinite linear;
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-20vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ==================== HEADER & NAV ==================== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1rem 0;
+      background: rgba(10, 14, 23, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(157, 80, 255, 0.2);
+      transition: var(--transition);
+    }
+
+    header.scrolled {
+      padding: 0.7rem 0;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .logo span {
+      color: var(--accent-cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-cyan);
+      transition: var(--transition);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent-cyan);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .mobile-toggle span {
+      width: 25px;
+      height: 3px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(157, 80, 255, 0.15) 0%, transparent 70%);
+      top: -200px;
+      right: -200px;
+      animation: pulse 8s infinite alternate;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 245, 255, 0.1) 0%, transparent 70%);
+      bottom: -100px;
+      left: -100px;
+      animation: pulse 10s infinite alternate-reverse;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.5; }
+      100% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 800px;
+      z-index: 2;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* === FOTO DE PERFIL - ALTERAÇÃO SOLICITADA === */
+    .profile-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-cyan);
+      box-shadow: var(--glow-cyan);
+      margin: 0 auto 1.5rem auto;
+      display: block;
+      transition: var(--transition);
+    }
+
+    .profile-photo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(0, 245, 255, 0.8);
+    }
+    /* === FIM DA ALTERAÇÃO === */
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      text-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+    }
+
+    .hero-subtitle {
+      font-size: 1.4rem;
+      color: var(--accent-cyan);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==================== ABOUT SECTION ==================== */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent-purple);
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+      color: var(--text-secondary);
+    }
+
+    .about-highlights {
+      list-style: none;
+    }
+
+    .about-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .about-highlights li::before {
+      content: '✓';
+      color: var(--accent-green);
+      font-weight: bold;
+      font-size: 1.2rem;
+      min-width: 20px;
+    }
+
+    .about-info {
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(157, 80, 255, 0.3);
+      box-shadow: var(--shadow);
+    }
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .info-value {
+      font-weight: 600;
+      color: var(--accent-cyan);
+    }
+
+    /* ==================== EXPERIENCE SECTION ==================== */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--accent-purple), var(--accent-cyan));
+      border-radius: 3px;
+      box-shadow: var(--glow-purple);
+    }
+
+    .timeline-item {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 40px;
+      position: relative;
+      margin-bottom: 2.5rem;
+      width: 50%;
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: var(--transition);
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .timeline-item:nth-child(even) {
+      justify-content: flex-start;
+      padding-right: 0;
+      padding-left: 40px;
+      margin-left: 50%;
+      transform: translateX(30px);
+    }
+
+    .timeline-item:nth-child(even).visible {
+      transform: translateX(0);
+    }
+
+    .timeline-content {
+      background: var(--bg-card);
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(0, 245, 255, 0.2);
+      box-shadow: var(--shadow);
+      position: relative;
+      max-width: 350px;
+      transition: var(--transition);
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 15px 40px rgba(0, 245, 255, 0.2);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      border: 4px solid var(--bg-primary);
+      box-shadow: var(--glow-cyan);
+      z-index: 2;
+      top: 20px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-dot {
+      left: 50%;
+    }
+
+    .timeline-date {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: white;
+    }
+
+    .timeline-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .timeline-company {
+      color: var(--accent-cyan);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .timeline-description {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* ==================== SKILLS SECTION ==================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      padding: 1.8rem;
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(157, 80, 255, 0.3);
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 10px 30px rgba(0, 245, 255, 0.2);
+    }
+
+    .skill-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .skill-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-primary);
+    }
+
+    .skill-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+      border-radius: 3px;
+      width: 0;
+      transition: width 1.2s ease-out;
+      box-shadow: var(--glow-cyan);
+    }
+
+    .skill-card:hover .skill-progress {
+      width: var(--skill-level);
+    }
+
+    /* ==================== CONTACT SECTION ==================== */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem;
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(0, 245, 255, 0.2);
+      transition: var(--transition);
+    }
+
+    .contact-item:hover {
+      transform: translateX(10px);
+      border-color: var(--accent-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .contact-text span {
+      display: block;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-text a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .contact-text a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(157, 80, 255, 0.3);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 245, 255, 0.2);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    footer a:hover {
+      text-shadow: var(--glow-cyan);
+    }
+
+    /* ==================== ANIMAÇÕES DE SCROLL ==================== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    /* ==================== RESPONSIVIDADE ==================== */
+    @media (max-width: 992px) {
+      .hero-title {
+        font-size: 2.8rem;
+      }
+      
+      .about-content,
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .timeline::before {
+        left: 30px;
+      }
+      
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 0;
+        margin-left: 0;
+        justify-content: flex-start;
+      }
+      
+      .timeline-dot {
+        left: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: flex;
+      }
+      
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-secondary);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        transform: translateY(-150%);
+        transition: var(--transition);
+        border-bottom: 1px solid rgba(157, 80, 255, 0.3);
+      }
+      
+      .nav-links.active {
+        transform: translateY(0);
+      }
+      
+      .hero-title {
+        font-size: 2.3rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.2rem;
+      }
+      
+      .section {
+        padding: 4rem 0;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .hero-stats {
+        gap: 1.5rem;
+      }
+      
+      .stat-number {
+        font-size: 1.6rem;
+      }
+      
+      /* Foto responsiva */
+      .profile-photo {
+        width: 130px;
+        height: 130px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      
+      .hero-title {
+        font-size: 2rem;
+      }
+      
+      .section-title {
+        font-size: 1.6rem;
+      }
+      
+      .btn {
+        width: 100%;
+        max-width: 280px;
+      }
+      
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        padding-left: 60px;
+      }
+      
+      .timeline-dot {
+        left: 22px;
+        width: 16px;
+        height: 16px;
+      }
+      
+      /* Foto mobile */
+      .profile-photo {
+        width: 110px;
+        height: 110px;
+      }
+    }
+
+    /* ==================== EFEITO DE CURSOR ==================== */
+    .cursor {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--accent-cyan);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease;
+      box-shadow: var(--glow-cyan);
+      display: none;
+    }
+
+    .cursor.active {
+      width: 50px;
+      height: 50px;
+      background: rgba(0, 245, 255, 0.1);
+      border-color: transparent;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .cursor {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Particles Background -->
+  <div id="particles"></div>
+  
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <div class="logo">Diego<span>Moreira</span></div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Início</a></li>
+          <li><a href="#about">Sobre</a></li>
+          <li><a href="#experience">Experiência</a></li>
+          <li><a href="#skills">Habilidades</a></li>
+          <li><a href="#contact">Contato</a></li>
+        </ul>
+        <div class="mobile-toggle" id="mobileToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <!-- === FOTO DE PERFIL - ALTERAÇÃO SOLICITADA === -->
+        <img src="img/foto.png" alt="Diego Moreira dos Santos" class="profile-photo"/>
+        <!-- === FIM DA ALTERAÇÃO === -->
+        
+        <h1 class="hero-title">Diego Moreira dos Santos</h1>
+        <p class="hero-subtitle">Especialista em Construção Civil & Eletrotécnica</p>
+        <p class="hero-description">
+          Profissional com mais de 15 anos de experiência liderando equipes, gerenciando projetos e executando soluções técnicas de alta performance no setor de construção e infraestrutura.
+        </p>
+        <div class="hero-buttons">
+          <a href="#experience" class="btn">Ver Experiência</a>
+          <a href="#contact" class="btn btn-outline">Entrar em Contato</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">15+</span>
+            <span class="stat-label">Anos de Experiência</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">50+</span>
+            <span class="stat-label">Projetos Concluídos</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Comprometimento</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title">Sobre <span class="text-gradient">Mim</span></h2>
+      <div class="about-content">
+        <div class="about-text animate-on-scroll">
+          <h3>Excelência Técnica & Liderança Estratégica</h3>
+          <p>
+            Sou um profissional técnico com trajetória consolidada nas áreas de <strong>eletrotécnica</strong> e <strong>construção civil</strong>, combinando conhecimento prático com visão estratégica de gestão. Minha carreira foi construída com foco em <strong>resultados mensuráveis</strong>, <strong>eficiência operacional</strong> e <strong>liderança de equipes de alta performance</strong>.
+          </p>
+          <p>
+            Atuo desde o planejamento até a execução final de projetos, garantindo conformidade técnica, segurança e prazos. Tenho experiência em ambientes industriais, comerciais e residenciais, com domínio em construção a seco, instalações elétricas e supervisão de montagens complexas.
+          </p>
+          <ul class="about-highlights">
+            <li>Gestão de equipes multidisciplinares com foco em segurança e produtividade</li>
+            <li>Otimização de processos para redução de custos e prazos</li>
+            <li>Domínio de normas técnicas e regulamentações do setor</li>
+            <li>Comunicação clara com clientes, fornecedores e equipes técnicas</li>
+          </ul>
+        </div>
+        <div class="about-info animate-on-scroll">
+          <div class="info-item">
+            <span class="info-label">Nome Completo</span>
+            <span class="info-value">Diego Moreira dos Santos</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Idade</span>
+            <span class="info-value">39 anos</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Localização</span>
+            <span class="info-value">Camboriú - SC</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">CNH</span>
+            <span class="info-value">Categorias A/B</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Formação</span>
+            <span class="info-value">Ensino Médio Completo</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Disponibilidade</span>
+            <span class="info-value">Imediata</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section class="section" id="experience" style="background: rgba(17, 24, 39, 0.6);">
+    <div class="container">
+      <h2 class="section-title">Minha <span class="text-gradient">Trajetória</span></h2>
+      <div class="timeline">
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2005 - Atual</span>
+            <h3 class="timeline-title">Operador de Máquina Perfuratriz</h3>
+            <span class="timeline-company">AM Furos</span>
+            <p class="timeline-description">
+              Operação especializada de equipamentos de perfuração, manutenção preventiva, leitura de projetos e execução de serviços em diferentes tipos de solo e estruturas.
+            </p>
+          </div>
+        </div>
+        
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2012</span>
+            <h3 class="timeline-title">Mestre de Obras</h3>
+            <span class="timeline-company">Itexx Montagens, Instalações e Serviços Técnicos Ltda</span>
+            <p class="timeline-description">
+              Coordenação de equipes de campo, controle de cronogramas, gestão de materiais e garantia da qualidade técnica em obras de médio e grande porte.
+            </p>
+          </div>
+        </div>
+        
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2013</span>
+            <h3 class="timeline-title">Técnico em Calibração</h3>
+            <span class="timeline-company">Inversora Graficol Ltda</span>
+            <p class="timeline-description">
+              Calibração de instrumentos de medição, elaboração de relatórios técnicos, controle de qualidade e suporte a processos industriais de alta precisão.
+            </p>
+          </div>
+        </div>
+        
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2013 - 2014</span>
+            <h3 class="timeline-title">Eletrotécnico</h3>
+            <span class="timeline-company">Gypsteel Indústria de Perfilados Ltda</span>
+            <p class="timeline-description">
+              Instalação e manutenção de sistemas elétricos industriais, diagnóstico de falhas, implementação de melhorias e suporte técnico especializado em ambiente fabril.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section-title">Habilidades <span class="text-gradient">Técnicas</span></h2>
+      <div class="skills-grid">
+        <div class="skill-card animate-on-scroll" style="--skill-level: 95%">
+          <span class="skill-icon">⚡</span>
+          <h3 class="skill-name">Eletrotécnica</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.8rem;">
+            Instalações, manutenção e diagnóstico de sistemas elétricos
+          </p>
+          <div class="skill-bar">
+            <div class="skill-progress"></div>
+          </div>
+        </div>
+        
+        <div class="skill-card animate-on-scroll" style="--skill-level: 90%">
+          <span class="skill-icon">🏗️</span>
+          <h3 class="skill-name">Construção Civil</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.8rem;">
+            Gestão de obras, leitura de projetos e execução técnica
+          </p>
+          <div class="skill-bar">
+            <div class="skill-progress"></div>
+          </div>
+        </div>
+        
+        <div class="skill-card animate-on-scroll" style="--skill-level: 92%">
+          <span class="skill-icon">👥</span>
+          <h3 class="skill-name">Liderança de Equipe</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.8rem;">
+            Coordenação de equipes multidisciplinares com foco em resultados
+          </p>
+          <div class="skill-bar">
+            <div class="skill-progress"></div>
+          </div>
+        </div>
+        
+        <div class="skill-card animate-on-scroll" style="--skill-level: 88%">
+          <span class="skill-icon">📋</span>
+          <h3 class="skill-name">Gestão de Projetos</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.8rem;">
+            Planejamento, cronograma, controle de custos e entrega de projetos
+          </p>
+          <div class="skill-bar">
+            <div class="skill-progress"></div>
+          </div>
+        </div>
+        
+        <div class="skill-card animate-on-scroll" style="--skill-level: 85%">
+          <span class="skill-icon">🔧</span>
+          <h3 class="skill-name">Construção a Seco</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.8rem;">
+            Especialista em sistemas drywall, steel frame e estruturas leves
+          </p>
+          <div class="skill-bar">
+            <div class="skill-progress"></div>
+          </div>
+        </div>
+        
+        <div class="skill-card animate-on-scroll" style="--skill-level: 90%">
+          <span class="skill-icon">🎯</span>
+          <h3 class="skill-name">Supervisão Técnica</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.8rem;">
+            Controle de qualidade, segurança do trabalho e conformidade normativa
+          </p>
+          <div class="skill-bar">
+            <div class="skill-progress"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact" style="background: rgba(17, 24, 39, 0.6);">
+    <div class="container">
+      <h2 class="section-title">Vamos <span class="text-gradient">Conversar?</span></h2>
+      <div class="contact-container">
+        <div class="contact-info">
+          <div class="contact-item animate-on-scroll">
+            <div class="contact-icon">📱</div>
+            <div class="contact-text">
+              <span>Telefone / WhatsApp</span>
+              <a href="tel:+5521974278324">(21) 97427-8324</a>
+            </div>
+          </div>
+          
+          <div class="contact-item animate-on-scroll">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-text">
+              <span>E-mail Profissional</span>
+              <a href="mailto:Dyegoms33@hotmail.com">Dyegoms33@hotmail.com</a>
+            </div>
+          </div>
+          
+          <div class="contact-item animate-on-scroll">
+            <div class="contact-icon">📍</div>
+            <div class="contact-text">
+              <span>Localização</span>
+              <span style="color: var(--text-primary); font-weight: 500;">Camboriú - Santa Catarina</span>
+            </div>
+          </div>
+          
+          <div class="contact-item animate-on-scroll">
+            <div class="contact-icon">🕒</div>
+            <div class="contact-text">
+              <span>Disponibilidade</span>
+              <span style="color: var(--text-primary); font-weight: 500;">Imediata para projetos e oportunidades</span>
+            </div>
+          </div>
+        </div>
+        
+        <form class="contact-form animate-on-scroll" id="contactForm">
+          <div class="form-group">
+            <label for="name">Nome *</label>
+            <input type="text" id="name" name="name" required placeholder="Seu nome completo"/>
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" name="email" required placeholder="seu@email.com"/>
+          </div>
+          <div class="form-group">
+            <label for="subject">Assunto</label>
+            <input type="text" id="subject" name="subject" placeholder="Motivo do contato"/>
+          </div>
+          <div class="form-group">
+            <label for="message">Mensagem *</label>
+            <textarea id="message" name="message" required placeholder="Descreva sua solicitação..."></textarea>
+          </div>
+          <button type="submit" class="btn" style="width: 100%;">Enviar Mensagem</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>
+        &copy; 2026 Diego Moreira dos Santos. Todos os direitos reservados. 
+        <br>
+        Desenvolvido com <span style="color: var(--accent-green);">❤</span> e código limpo.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== PARTICLES BACKGROUND ====================
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const particleCount = Math.floor(window.innerWidth / 20);
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        const left = Math.random() * 100;
+        const delay = Math.random() * 15;
+        const duration = 15 + Math.random() * 20;
+        const size = 2 + Math.random() * 4;
+        
+        particle.style.left = `${left}%`;
+        particle.style.animationDelay = `${delay}s`;
+        particle.style.animationDuration = `${duration}s`;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        if (Math.random() > 0.7) {
+          particle.style.background = 'var(--accent-purple)';
+          particle.style.boxShadow = '0 0 10px var(--accent-purple)';
+        }
+        
+        container.appendChild(particle);
+      }
+    }
+
+    // ==================== SMOOTH SCROLL & NAVIGATION ====================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const navLinks = document.getElementById('navLinks');
+          navLinks.classList.remove('active');
+          document.querySelectorAll('.nav-links a').forEach(link => {
+            link.classList.remove('active');
+          });
+          this.classList.add('active');
+        }
+      });
+    });
+
+    // ==================== HEADER SCROLL EFFECT ====================
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // ==================== MOBILE MENU TOGGLE ====================
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const spans = mobileToggle.querySelectorAll('span');
+      if (navLinks.classList.contains('active')) {
+        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+      } else {
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+      }
+    });
+
+    // ==================== SCROLL ANIMATIONS ====================
+    const animateOnScroll = () => {
+      const elements = document.querySelectorAll('.animate-on-scroll');
+      elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementBottom = element.getBoundingClientRect().bottom;
+        const isVisible = elementTop < window.innerHeight - 100 && elementBottom > 100;
+        if (isVisible) {
+          element.classList.add('visible');
+        }
+      });
+      
+      const timelineItems = document.querySelectorAll('.timeline-item');
+      timelineItems.forEach(item => {
+        const itemTop = item.getBoundingClientRect().top;
+        if (itemTop < window.innerHeight - 150) {
+          item.classList.add('visible');
+        }
+      });
+    };
+
+    // ==================== SKILLS PROGRESS ANIMATION ====================
+    const animateSkills = () => {
+      const skillCards = document.querySelectorAll('.skill-card');
+      skillCards.forEach(card => {
+        const cardTop = card.getBoundingClientRect().top;
+        if (cardTop < window.innerHeight - 100) {
+          const progress = card.querySelector('.skill-progress');
+          const level = card.style.getPropertyValue('--skill-level');
+          progress.style.width = level;
+        }
+      });
+    };
+
+    // ==================== CUSTOM CURSOR ====================
+    const cursor = document.querySelector('.cursor');
+    
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    document.querySelectorAll('a, button, .btn, .skill-card, .timeline-content, .contact-item').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+    });
+
+    // ==================== FORM SUBMISSION ====================
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const btn = this.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+      
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+      
+      setTimeout(() => {
+        alert(`✅ Obrigado, ${name}! Sua mensagem foi enviada com sucesso.`);
+        this.reset();
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }, 1500);
+    });
+
+    // ==================== ACTIVE LINK ON SCROLL ====================
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('.nav-links a');
+    
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href').slice(1) === current) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      createParticles();
+      animateOnScroll();
+      setTimeout(animateSkills, 500);
+    });
+
+    window.addEventListener('scroll', () => {
+      animateOnScroll();
+      animateSkills();
+    });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        document.getElementById('particles').innerHTML = '';
+        createParticles();
+      }, 250);
+    });
+  </script>
+</body>
+</html>
